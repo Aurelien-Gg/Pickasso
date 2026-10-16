@@ -1,0 +1,16 @@
+Processing /mnt/c/users/glados3/documents/pickasso
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: pickasso-workbench
+  Building wheel for pickasso-workbench (pyproject.toml): started
+  Building wheel for pickasso-workbench (pyproject.toml): finished with status 'done'
+  Created wheel for pickasso-workbench: filename=pickasso_workbench-0.1.0-py3-none-any.whl size=582762 sha256=0f7728790311d5b0d6e50829f07afa4e9d037ec38c7c76482e3e027c6a84888a
+  Stored in directory: /tmp/pip-ephem-wheel-cache-smxm4fqm/wheels/95/e1/a5/dcffe09691e6f77a61068483984757ff84fd104169a3eadfc7
+Successfully built pickasso-workbench
+
+[notice] A new release of pip is available: 25.3 -> 26.2.1
+[notice] To update, run: /mnt/c/users/glados3/documents/pickasso/.venv/bin/python -m pip install --upgrade pip

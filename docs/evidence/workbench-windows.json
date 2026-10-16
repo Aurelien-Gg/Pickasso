@@ -1,0 +1,130 @@
+{
+  "timestamp_utc": "2026-10-06T02:13:55.539609+00:00",
+  "command": ".venv-windows/Scripts/python.exe docs/evidence/workbench-windows-smoke.py",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "python": "3.14.0 (tags/v3.14.0:ebf955d, Oct  7 2025, 10:15:03) [MSC v.1944 64 bit (AMD64)]",
+  "python_executable": "C:\\users\\glados3\\documents\\pickasso\\.venv-windows\\Scripts\\python.exe",
+  "pickasso": "0.1.0",
+  "dependencies": {
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "scikit-image": "0.26.0",
+    "Pillow": "12.3.0",
+    "mrcfile": "1.5.4",
+    "tifffile": "2026.9.20"
+  },
+  "fixture": "Synthetic arrays only; disposable Windows tempfile workspace; live app not accessed",
+  "checks": [
+    {
+      "name": "source imports and geometry",
+      "status": "passed",
+      "seconds": 0.0445,
+      "formats": [
+        "NPY",
+        "MRC",
+        "TIFF"
+      ],
+      "shape_zyx": [
+        7,
+        9,
+        11
+      ]
+    },
+    {
+      "name": "selection XYZ, immutability, history, explicit assignment",
+      "status": "passed",
+      "seconds": 0.2211,
+      "axes": [
+        "z",
+        "y",
+        "x"
+      ],
+      "selected_xyz": [
+        4,
+        3,
+        2
+      ],
+      "independent_history": true
+    },
+    {
+      "name": "material visibility, locks, atomic merge and undo",
+      "status": "passed",
+      "seconds": 0.2519,
+      "independent_visibility": true,
+      "locked_assignment_preserved": true,
+      "merge_and_undo": true
+    },
+    {
+      "name": "immutable snapshot geometry, exports, portable reimport",
+      "status": "passed",
+      "seconds": 0.2028,
+      "formats": [
+        "npy",
+        "json",
+        "mrc",
+        "tiff",
+        "project"
+      ],
+      "frozen_voxel_size_xyz_nm": [
+        2,
+        3,
+        5
+      ],
+      "portable_reimport": true
+    },
+    {
+      "name": "source LRU, full preload, orthogonal and bounded reads",
+      "status": "passed",
+      "seconds": 0.1173,
+      "frames": 7,
+      "bytes": 2772,
+      "immutable_and_strided_reads": true
+    },
+    {
+      "name": "background duration, cancellation before commit, revision guards",
+      "status": "passed",
+      "seconds": 0.0819,
+      "completed_seconds": 0.028265400091186166,
+      "cancelled_seconds": 0.020828999811783433,
+      "selection_retained_on_cancel": true,
+      "stale_assignment_rejected": true
+    },
+    {
+      "name": "axis beyond 512, 3D threshold/dilation/assignment/statistics",
+      "status": "passed",
+      "seconds": 0.2747,
+      "shape_zyx": [
+        513,
+        4,
+        5
+      ],
+      "selected_after_3d_dilation": 40,
+      "note": "Exercises an axis beyond 512; deliberately not a large RAM stress test"
+    },
+    {
+      "name": "native HTTP workbench routes",
+      "status": "passed",
+      "seconds": 0.0491,
+      "routes": [
+        "health",
+        "selection",
+        "snapshots",
+        "tasks",
+        "snapshot probe"
+      ],
+      "server": "isolated ephemeral localhost port"
+    },
+    {
+      "name": "native close/reopen persists selection, snapshots, source",
+      "status": "passed",
+      "seconds": 0.0023,
+      "selection_count": 99,
+      "selection_revision": 9,
+      "snapshot_persisted": true
+    }
+  ],
+  "temporary_workspace": "C:\\Users\\GladOS3\\AppData\\Local\\Temp\\pickasso-workbench-native-nvqezl3e\\workspace",
+  "temporary_workspace_removed": true,
+  "status": "passed",
+  "total_seconds": 1.8281
+}

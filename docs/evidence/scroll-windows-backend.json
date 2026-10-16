@@ -1,0 +1,69 @@
+{
+  "platform": "Windows-10-10.0.19045-SP0",
+  "python": "3.14.0 (tags/v3.14.0:ebf955d, Oct  7 2025, 10:15:03) [MSC v.1944 64 bit (AMD64)]",
+  "fixture": "Synthetic temporary native Windows workspace; live projects not accessed",
+  "checks": [
+    {
+      "raw_dtype": "float32",
+      "axes": [
+        "x",
+        "y",
+        "z"
+      ],
+      "status": "passed"
+    },
+    {
+      "raw_dtype": "float64",
+      "axes": [
+        "x",
+        "y",
+        "z"
+      ],
+      "status": "passed"
+    },
+    {
+      "raw_dtype": ">f8",
+      "axes": [
+        "x",
+        "y",
+        "z"
+      ],
+      "status": "passed"
+    },
+    {
+      "raw_dtype": "int16",
+      "axes": [
+        "x",
+        "y",
+        "z"
+      ],
+      "status": "passed"
+    },
+    {
+      "raw_dtype": "uint8",
+      "axes": [
+        "x",
+        "y",
+        "z"
+      ],
+      "status": "passed"
+    },
+    {
+      "raw_dtype": "uint64",
+      "axes": [
+        "x",
+        "y",
+        "z"
+      ],
+      "status": "passed"
+    },
+    {
+      "lossless_png": [
+        1024,
+        1024
+      ],
+      "crc_valid": true,
+      "status": "passed"
+    }
+  ]
+}

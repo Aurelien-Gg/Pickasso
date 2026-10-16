@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#172331">
+  <meta name="pickasso-token" content="__TOKEN__">
+  <title>Pickasso · Volume workbench</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/workbench.css">
+  <script type="importmap">{"imports":{"three":"/vendor/three.module.js"}}</script>
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <a class="brand" href="/" aria-label="Pickasso home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 7 17 3l10 7-4 14-13 5-6-10Z"/><path d="m10 10 9-3 5 6-5 9-8 2-4-8Z"/><circle cx="15.5" cy="15" r="3.5"/></svg><span>Pickasso</span></a>
+    <nav class="app-menus" aria-label="Application menu">
+      <details><summary>File</summary><div class="menu-popup"><button data-command="import">Open volume…</button><button data-command="import-mask">Import label volume…</button><button data-command="save-snapshot">Save label snapshot…</button><hr><button data-command="export">Export…</button><button data-command="details">Dataset properties…</button></div></details>
+      <details><summary>Edit</summary><div class="menu-popup"><button data-command="undo">Undo label edit <kbd>Ctrl Z</kbd></button><button data-command="redo">Redo label edit <kbd>Ctrl Shift Z</kbd></button><hr><button data-command="clear-selection">Clear selection</button><button data-command="invert-selection">Invert selection</button><button data-command="new-label">New material…</button></div></details>
+      <details><summary>View</summary><div class="menu-popup"><button data-command="single">Single slice</button><button data-command="quad">Four views</button><button data-command="3d">3D view</button><hr><button data-command="fit">Fit view <kbd>F</kbd></button><button data-command="display">Display settings</button><button data-command="panels">Expand viewer</button></div></details>
+    </nav>
+    <nav class="workspace-tabs" aria-label="Workspace">
+      <button data-workspace="explore" class="active"><span data-icon="scan"></span>Project</button>
+      <button data-workspace="segment"><span data-icon="layers"></span>Segmentation</button>
+      <button data-workspace="pick"><span data-icon="target"></span>Picking</button>
+      <button data-workspace="review"><span data-icon="chart"></span>Analysis</button>
+    </nav>
+    <div class="header-actions"><button class="button subtle icon-only" id="help-btn" title="Help & keyboard shortcuts (?)" aria-label="Help"><span data-icon="help"></span></button><button class="button subtle" id="import-btn"><span data-icon="upload"></span>Import</button><button class="button primary" id="export-btn"><span data-icon="download"></span>Export<span class="chevron">⌄</span></button></div>
+  </header>
+  <main class="workbench">
+    <aside class="left-sidebar">
+      <div class="sidebar-heading"><span>DATASETS</span><button class="icon-button" id="add-project" aria-label="Import a dataset" title="Import a dataset"><span data-icon="plus"></span></button></div>
+      <div class="project-search"><span data-icon="search"></span><input id="project-search" placeholder="Find a dataset…" aria-label="Find a dataset"><kbd>/</kbd></div>
+      <div class="dataset-list" id="dataset-list"></div>
+      <div id="project-objects"></div>
+      <div class="sidebar-section layers-section"><div class="sidebar-heading"><span>MATERIALS</span><button class="icon-button" id="add-label" title="Add a label class" aria-label="Add a label class"><span data-icon="plus"></span></button></div><div id="layers"></div><button class="text-button" id="import-mask"><span data-icon="upload"></span>Import a label volume</button></div>
+      <div id="context-controls" class="hidden"></div>
+      <div id="selection-controls" class="hidden"></div>
+      <aside class="tool-inspector" id="inspector"></aside>
+      <details class="sidebar-section dataset-details"><summary>Dataset information</summary><div><div class="sidebar-heading"><span>DATASET DETAILS</span><button class="icon-button" id="dataset-settings" aria-label="Edit dataset details" title="Edit dataset details"><span data-icon="settings"></span></button></div><div id="dataset-details"><p class="muted small">Import a volume to begin.</p></div></div>
+      </details><div class="sidebar-bottom"><span class="version">PICKASSO <span>0.1</span><button id="about-btn">Help</button></span></div>
+    </aside>
+    <div id="dock-resize" class="dock-resize" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Resize tool dock"></div>
+    <section class="center-panel">
+      <div class="viewport-header"><button class="icon-button mobile-workspace" id="mobile-workspace" aria-label="Show workspace">☰</button><div class="dataset-breadcrumb"><span data-icon="cube"></span><strong id="dataset-name">No dataset selected</strong><span id="dataset-tag" class="badge">WORKSPACE</span></div><button class="icon-button mobile-inspector" id="mobile-inspector" aria-label="Show tool controls"><span data-icon="settings"></span></button><div id="memory-controls" class="memory-controls hidden"></div><div class="view-switch" role="group" aria-label="View layout"><button data-layout="single" class="active" title="Single slice"><span data-icon="square"></span><span>Slice</span></button><button data-layout="quad" title="3D with linked XY, XZ and YZ views"><span data-icon="grid"></span><span>Four views</span></button><button data-layout="3d" title="3D visualization"><span data-icon="cube"></span><span>3D</span></button></div><button class="icon-button" id="display-toggle" title="Display settings" aria-label="Display settings"><span data-icon="sun"></span></button></div>
+      <div class="toolstrip" id="toolstrip"><div class="tool-group"><button data-tool="pan" class="active" title="Navigate (V)" aria-label="Navigate"><span data-icon="cursor"></span></button><button data-tool="brush" title="Brush (B)" aria-label="Brush"><span data-icon="brush"></span></button><button data-tool="erase" title="Erase (E)" aria-label="Erase"><span data-icon="eraser"></span></button><button data-tool="polygon" title="Polygon (L)" aria-label="Polygon"><span data-icon="polygon"></span></button><button data-tool="rectangle" title="Rectangle selection" aria-label="Rectangle selection"><span data-icon="square"></span></button><button data-tool="lasso" title="Freehand selection" aria-label="Freehand selection"><span data-icon="polygon"></span></button><button data-tool="component" title="Select connected component" aria-label="Select connected component"><span data-icon="layers"></span></button><button data-tool="grow" title="Region grow (G)" aria-label="Region grow"><span data-icon="wand"></span></button><button data-tool="pick" title="Add pick (P)" aria-label="Add pick"><span data-icon="target"></span></button><button data-tool="measure" title="Measure distance (M)" aria-label="Measure distance"><span data-icon="ruler"></span></button></div><span class="tool-divider"></span><div class="tool-group"><button id="undo-btn" title="Undo (Ctrl+Z)" aria-label="Undo"><span data-icon="undo"></span></button><button id="redo-btn" title="Redo (Ctrl+Shift+Z)" aria-label="Redo"><span data-icon="redo"></span></button></div><span class="tool-description" id="tool-description">Navigate</span><button class="button subtle hidden" id="done-editing" title="Return to navigation (Esc)">Done editing</button><div class="tool-group tool-right"><button id="toggle-overlay" class="active" title="Toggle label overlays (H)" aria-label="Toggle label overlays"><span data-icon="layers"></span></button><button id="fit-btn" title="Fit to view (F)" aria-label="Fit to view"><span data-icon="fit"></span></button><button id="toggle-panels" title="Expand viewer / show sidebars" aria-label="Toggle sidebars"><span data-icon="grid"></span></button><button id="screenshot-btn" title="Save viewport PNG" aria-label="Save viewport PNG"><span data-icon="camera"></span></button></div></div>
+      <div class="viewport-stage" id="viewport-stage">
+        <div class="empty-state" id="empty-state"><h1>Open a volume</h1><p>MRC, TIFF, NumPy, or Pickasso project</p><button class="button primary" id="empty-import"><span data-icon="upload"></span>Import volume</button><button class="demo-button" id="demo-btn">Load synthetic sample</button></div>
+        <div id="canvas-grid" class="canvas-grid hidden"></div>
+        <div id="three-container" class="hidden"><div class="three-pane-caption"><span>3D</span><button id="maximize-3d" aria-label="Maximize 3D view" title="Maximize / restore"><span data-icon="fit"></span></button></div></div>
+        <div class="viewport-loading hidden" id="viewport-loading"><span class="spinner"></span><span>Loading volume…</span></div>
+        <div id="result-preview-indicator" class="result-preview-status hidden" role="status" aria-live="polite"><span class="spinner"></span><span data-preview-message></span><button class="text-button" data-preview-retry hidden>Retry</button></div>
+        <div class="drop-target hidden" id="drop-target"><span data-icon="upload"></span><h2>Drop to open in Pickasso</h2><p>MRC, TIFF, NPY or .pickasso project</p></div>
+        <div class="viewport-hint" id="viewport-hint">Scroll to zoom <span>·</span> Shift + scroll for slices <span>·</span> Drag to pan</div>
+      </div>
+      <div class="slice-controls" id="slice-controls"><div class="axis-selector"><button data-axis="z" class="active">XY <span>Z</span></button><button data-axis="y">XZ <span>Y</span></button><button data-axis="x">YZ <span>X</span></button></div><span class="slice-label">SLICE</span><button class="icon-button" id="slice-prev" aria-label="Previous slice">‹</button><input type="range" id="slice-slider" min="0" max="0" value="0" aria-label="Slice position"><button class="icon-button" id="slice-next" aria-label="Next slice">›</button><input id="slice-number" type="number" min="1" value="1" aria-label="Slice number"><span id="slice-total">/ —</span><button class="icon-button" id="play-btn" title="Play slices" aria-label="Play slices"><span data-icon="play"></span></button></div>
+      <div class="bottom-tray"><div class="tray-tabs"><button id="jobs-toggle"><span data-icon="activity"></span>Activity <span class="count" id="job-count">0</span></button><button id="history-toggle"><span data-icon="clock"></span>History</button><div class="view-status" id="view-status"><i></i>Ready</div></div><div class="tray-content hidden" id="tray-content"></div></div>
+    </section>
+    <aside class="display-sidebar hidden" id="display-inspector"></aside>
+  </main>
+  <button class="panel-backdrop" id="panel-backdrop" aria-label="Close side panel"></button>
+  <footer class="statusbar"><span id="save-status" class="save-status"><i></i>Saved</span><span id="status-coordinates">X — &nbsp; Y — &nbsp; Z —</span><span id="status-message">Ready</span><span class="status-shortcut"><kbd>?</kbd> Shortcuts</span></footer>
+  <dialog id="modal"><div id="modal-content"></div></dialog>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <input type="file" id="file-input" class="hidden" accept=".mrc,.rec,.map,.tif,.tiff,.npy,.pickasso">
+  <input type="file" id="mask-input" class="hidden" accept=".mrc,.rec,.map,.tif,.tiff,.npy">
+</body>
+</html>

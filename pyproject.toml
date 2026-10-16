@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=70"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pickasso-workbench"
+version = "0.1.0"
+description = "Local volume visualization, segmentation, picking and classification workbench"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy>=2.2,<3", "scipy>=1.15,<2", "scikit-image>=0.25,<1",
+  "mrcfile>=1.5,<2", "Pillow>=11,<13", "tifffile>=2025.1"
+]
+
+[project.scripts]
+pickasso = "pickasso.server:main"
+
+[tool.setuptools.packages.find]
+include = ["pickasso*"]
+
+[tool.setuptools.package-data]
+pickasso = ["static/*", "static/vendor/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

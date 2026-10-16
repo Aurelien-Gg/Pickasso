@@ -1,0 +1,60 @@
+{
+  "platform": "Native Windows Edge",
+  "ready": {
+    "name": "even_Position_13_rec_bin4_rotx_ramp_cc_100_100",
+    "ram": "408/408 · labels 408/408",
+    "load": "In RAM",
+    "slice": "204",
+    "errors": []
+  },
+  "slices2d": {
+    "initial": 204,
+    "final": 204,
+    "paints": 30,
+    "missingOverlays": 0,
+    "duration_ms": 1319.7000000476837,
+    "imageRequests": 0,
+    "source": {
+      "frames": 408,
+      "total_frames": 408,
+      "bytes": 1711276032,
+      "total_bytes": 1711276032,
+      "global_bytes": 1711276032,
+      "budget_bytes": 2147483648,
+      "progress": 1,
+      "status": "ready",
+      "full_requested": true,
+      "eta_seconds": 0,
+      "can_load": true,
+      "limit_frames": 64,
+      "message": "Source slices are ready in this browser."
+    },
+    "labels": {
+      "frames": 408,
+      "total_frames": 408,
+      "bytes": 9426756,
+      "global_bytes": 9426756,
+      "budget_bytes": 134217728,
+      "progress": 1,
+      "status": "ready",
+      "full_requested": true,
+      "eta_seconds": 0,
+      "message": "Segmentation slices are ready in this browser."
+    },
+    "errors": []
+  },
+  "slices3d": {
+    "initial": 204,
+    "final": 204,
+    "changes": 30,
+    "hiddenPlanes": 0,
+    "duration_ms": 1634.2999999523163,
+    "imageRequests": 0,
+    "preview": {
+      "step": 5,
+      "requested": 256,
+      "sampling": "occupancy"
+    },
+    "errors": []
+  }
+}

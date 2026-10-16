@@ -1,0 +1,72 @@
+{
+  "fixture": "Read-only copy of three central float32 slices from actual 408x1024x1024 source; cached in RAM. No source or project edits.",
+  "shape": [
+    3,
+    1024,
+    1024
+  ],
+  "rendering": {
+    "plain": {
+      "before": {
+        "median_ms": 67.27,
+        "p95_ms": 68.33,
+        "samples": 12
+      },
+      "after": {
+        "median_ms": 4.42,
+        "p95_ms": 4.9,
+        "samples": 12
+      },
+      "before_bytes": 972773,
+      "after_bytes": 1049748,
+      "decoded_pixels_identical": true
+    },
+    "auto": {
+      "before": {
+        "median_ms": 84.71,
+        "p95_ms": 91.31,
+        "samples": 12
+      },
+      "after": {
+        "median_ms": 21.32,
+        "p95_ms": 22.06,
+        "samples": 12
+      },
+      "before_bytes": 963366,
+      "after_bytes": 1049748,
+      "decoded_pixels_identical": true
+    },
+    "average3": {
+      "before": {
+        "median_ms": 71.19,
+        "p95_ms": 73.01,
+        "samples": 12
+      },
+      "after": {
+        "median_ms": 21.53,
+        "p95_ms": 22.31,
+        "samples": 12
+      },
+      "before_bytes": 968357,
+      "after_bytes": 1049748,
+      "decoded_pixels_identical": true
+    }
+  },
+  "histogram": {
+    "before": {
+      "median_ms": 35.77,
+      "p95_ms": 37.73,
+      "samples": 12
+    },
+    "after": {
+      "median_ms": 25.7,
+      "p95_ms": 27.48,
+      "samples": 12
+    }
+  },
+  "raw_frame": {
+    "median_ms": 17.14,
+    "p95_ms": 17.46,
+    "samples": 12
+  }
+}

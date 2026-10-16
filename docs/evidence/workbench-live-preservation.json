@@ -1,0 +1,40 @@
+{
+  "platform": "native Windows",
+  "projects": [
+    {
+      "id": "0b60e13d01384650a124bb230069061b",
+      "shape": [
+        408,
+        1024,
+        1024
+      ],
+      "revision": 13,
+      "source_and_labels_sha256_match": true,
+      "annotations_match": true
+    },
+    {
+      "id": "c45c57b580c4405890ef3d2dbe097a22",
+      "shape": [
+        408,
+        1024,
+        1024
+      ],
+      "revision": 1,
+      "source_and_labels_sha256_match": true,
+      "annotations_match": true
+    },
+    {
+      "id": "5ac8637fd2ea4b779a2a1d5a0446527f",
+      "shape": [
+        48,
+        160,
+        192
+      ],
+      "revision": 10,
+      "source_and_labels_sha256_match": true,
+      "annotations_match": true
+    }
+  ],
+  "active_jobs": 0,
+  "new_api_routes": true
+}

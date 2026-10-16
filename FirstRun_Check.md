@@ -1,0 +1,1 @@
+result threshold: When setting score threshold, could we load it for all slices to be able to see the segmentation result with this value while scrolling (and be smooth) and in the 3D.

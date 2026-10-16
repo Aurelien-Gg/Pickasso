@@ -1,0 +1,62 @@
+{
+  "passed": true,
+  "job_id": "28fe622be3464474919b8a8ab34f65f4",
+  "shape": [
+    9,
+    48,
+    64
+  ],
+  "labeled_voxels": 392,
+  "provenance": {
+    "engine": "ETSAM two-stage",
+    "repo_commit": "58e8df83c70f4ead81045891a1b34eed2a87a9b4",
+    "checkpoint_md5": {
+      "1": "db2dc46d775a17619e0a657aabaf0636",
+      "2": "170488377f1424be1c431bc7983c21b4"
+    },
+    "settings": {
+      "p_low": 2.0,
+      "p_high": 98.0,
+      "block": 3,
+      "handoff": -0.75,
+      "threshold": 0.0,
+      "start": "middle",
+      "direction": "center-out",
+      "repair_start": true,
+      "crop_borders": true,
+      "first": 1,
+      "last": 7,
+      "grid": 16,
+      "ram_gib": 8.0,
+      "seed_label": null
+    },
+    "effective_block": 3,
+    "crop_yxyx": [
+      4,
+      44,
+      4,
+      60
+    ],
+    "start_slice": 4,
+    "start_repair": "repaired from slice 7",
+    "seed": "automatic grid; no user seed",
+    "torch": "2.7.1+cu128",
+    "cuda": "12.8",
+    "device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "elapsed_seconds": 13.125,
+    "selected_voxels": 392,
+    "memory_policy": "conservative block estimate and 1-second process memory monitoring; not an OS hard cap",
+    "geometry": "output in full source ZYX grid; cropped border voxels remain zero"
+  },
+  "verified": [
+    "real CUDA two-stage inference",
+    "center-out",
+    "multiple block handoff",
+    "start repair",
+    "constant border crop",
+    "range mapping",
+    "source immutability",
+    "explicit apply",
+    "undo"
+  ]
+}

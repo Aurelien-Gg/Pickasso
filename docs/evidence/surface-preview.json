@@ -1,0 +1,42 @@
+{
+  "fixture": "Read-only mmap of existing 408x1024x1024 label array; no Workspace opened, no project edits.",
+  "shape": [
+    408,
+    1024,
+    1024
+  ],
+  "revision": 15,
+  "face_limit": 400000,
+  "previews": {
+    "128": {
+      "seconds": 5.964,
+      "step": 8,
+      "shape": [
+        51,
+        128,
+        128
+      ],
+      "faces": 116026,
+      "vertices": 57195,
+      "material_ids": [
+        1
+      ]
+    },
+    "256": {
+      "seconds": 2.915,
+      "step": 5,
+      "shape": [
+        82,
+        205,
+        205
+      ],
+      "faces": 289500,
+      "vertices": 144622,
+      "material_ids": [
+        1
+      ]
+    }
+  },
+  "label_file_size_and_mtime_unchanged": true,
+  "coarse_preview_tradeoff": "Each occupied block contributes to its material surface. Features narrower than the reported block step can appear thicker or merge; stored labels remain unchanged."
+}

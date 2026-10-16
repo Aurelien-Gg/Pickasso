@@ -1,0 +1,19 @@
+{
+  "platform": "Native Windows Edge",
+  "ready": {
+    "name": "even_Position_13_rec_bin4_rotx_ramp_cc_100_100",
+    "ram": "408/408 · 1.59 GiB",
+    "load": "In RAM",
+    "slice": "204",
+    "errors": []
+  },
+  "result": {
+    "initial": 204,
+    "final": 204,
+    "paints": 30,
+    "paintsDuringInput": 30,
+    "duration_ms": 1419.9000000953674,
+    "rawRequestsWhileScrolling": 0,
+    "errors": []
+  }
+}

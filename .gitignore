@@ -1,0 +1,11 @@
+.venv/
+.venv-windows/
+workspace/
+__pycache__/
+*.pyc
+.pytest_cache/
+test-results/
+*.log
+build/
+dist/
+*.egg-info/

@@ -1,0 +1,24 @@
+{
+  "date": "2026-10-07",
+  "fixture": "Existing 408 \u00d7 1024 \u00d7 1024 project segmentation, opened read-only",
+  "method": "Isolated local HTTP server; exact label_frame endpoint; headless Chromium; no live workspace writes",
+  "frames": 408,
+  "raw_label_bytes": 855638016,
+  "compressed_z_mib": 8.99,
+  "load_ms": 5794.5,
+  "cached_z_steps": 30,
+  "cached_orthogonal_slices": 2,
+  "subsequent_fetches": 0,
+  "label_bitmap_ms": {
+    "median": 11.4,
+    "p95": 14.1,
+    "maximum": 19.1
+  },
+  "orthogonal_bitmap_ms": {
+    "x": 18.7,
+    "y": 10.1
+  },
+  "retained_bytes_including_orthogonal_planes": 11097924,
+  "validation": "Exact compact IDs, native and reduced-size all-axis PNG pixel parity, working/snapshot revision safety, budgets, cancellation, oversized-plane bounded fallback, and nearest occupied voxel lookup for coarse 3D picks: 16 new passing cases. Existing source-cache suite: 5 passing cases.",
+  "limits": "Browser rendering timings are development-machine observations; this benchmark covers label overlays, not total compositing or GPU latency."
+}

@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "shape": [
+    559,
+    375,
+    559
+  ],
+  "source_bytes": 234361774,
+  "import_seconds": 1.56,
+  "total_seconds": 3.54,
+  "checks": [
+    "actual int16 MRC import",
+    "XYZ geometry",
+    "three orthogonal images",
+    "brush edit",
+    "full-size MRC export",
+    "undo",
+    "source SHA256 unchanged"
+  ]
+}

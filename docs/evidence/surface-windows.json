@@ -1,0 +1,16 @@
+{
+  "platform": "Windows-10-10.0.19045-SP0",
+  "fixture": "Synthetic arrays only; no live workspace opened",
+  "checks": [
+    "one-voxel plane between previous sample locations retained",
+    "slanted thin membrane remains one connected mesh; label array unchanged",
+    "partial block edges preserve calibrated source extent",
+    "resolvable membrane hole retained as genus-one surface",
+    "dense noise coarsened before oversized marching-cubes allocation"
+  ],
+  "status": "passed",
+  "dense_noise": {
+    "step": 2,
+    "faces": 13064
+  }
+}

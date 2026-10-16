@@ -1,0 +1,43 @@
+{
+  "projects": [
+    {
+      "id": "0b60e13d01384650a124bb230069061b",
+      "revision": 15,
+      "project_metadata_preserved": true
+    },
+    {
+      "id": "c45c57b580c4405890ef3d2dbe097a22",
+      "revision": 1,
+      "project_metadata_preserved": true
+    },
+    {
+      "id": "5ac8637fd2ea4b779a2a1d5a0446527f",
+      "revision": 10,
+      "project_metadata_preserved": true
+    }
+  ],
+  "restored_source_caches": [
+    {
+      "id": "0b60e13d01384650a124bb230069061b",
+      "frames": 408,
+      "status": "ready"
+    }
+  ],
+  "native_label_frame": {
+    "http": 200,
+    "metadata": {
+      "axis": "z",
+      "index": 204,
+      "shape": [
+        1024,
+        1024
+      ],
+      "encoding": "rle16",
+      "runs": 7133,
+      "revision": 15,
+      "snapshot_id": null
+    },
+    "bytes": 42798
+  },
+  "active_work_before_restart": 0
+}

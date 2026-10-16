@@ -1,0 +1,6 @@
+{
+  "wheel": "pickasso_workbench-0.1.0-py3-none-any.whl",
+  "sha256": "ec2eac3ebf2f29802110012067633636b2a3449a507445d761dfc628e973545f",
+  "runtime_files_match_source": 30,
+  "isolated_package_http_smoke": "passed"
+}

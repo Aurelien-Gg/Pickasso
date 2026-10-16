@@ -1,0 +1,8 @@
+{
+  "wheel": "dist/pickasso_workbench-0.1.0-py3-none-any.whl",
+  "bytes": 582762,
+  "sha256": "0f7728790311d5b0d6e50829f07afa4e9d037ec38c7c76482e3e027c6a84888a",
+  "runtime_files_checked": 34,
+  "all_runtime_files_match_source": true,
+  "label_frame_backend_and_browser_cache_included": true
+}

@@ -1,0 +1,294 @@
+{
+  "review_date": "2026-10-06",
+  "scope": "Static technical/IP research for Pickasso; not a legal opinion, provenance certification, or freedom-to-operate clearance",
+  "application_tests_rerun": false,
+  "source_files_changed_by_review": [],
+  "git_directory_present": false,
+  "root_license_present": false,
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "8ce144e179759b376ab64d1e04fde06688733415269510135cdced5d1aae0ccb",
+      "bytes": 9217
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "f0c5ee958c568ba66da56163488350b13f7ebb39334d7b6f6bfbdb42cdbff277",
+      "bytes": 658
+    },
+    {
+      "path": "docs/amira-workbench.md",
+      "sha256": "5fac5613aca92027401d3eb08d1af841bc424ee90e7a9e843f63cdbf7f090707",
+      "bytes": 7129
+    },
+    {
+      "path": "docs/third-party.md",
+      "sha256": "45a388fc7eab0d67af14af67848dc23bc7d57f352198929b8e522f831d3d807c",
+      "bytes": 1666
+    },
+    {
+      "path": "docs/architecture.md",
+      "sha256": "a4e81133274fd171d15be312f284f29fe95030e9c06bf63e90e763c8762dc7e7",
+      "bytes": 17339
+    },
+    {
+      "path": "docs/user-guide.md",
+      "sha256": "3a142d6aa4ad737415021dae86c554f823c7bb31a24919124ae056fd9f29f2cb",
+      "bytes": 29512
+    },
+    {
+      "path": "docs/verification.md",
+      "sha256": "b71028bc65417d9c5c21333ece29c46aff967bd3e3ef0d759abd996200f3d73a",
+      "bytes": 13826
+    },
+    {
+      "path": "pickasso/__init__.py",
+      "sha256": "328eacbf365adb6236c18cdd094b4029229b2ee78ab61b0d50570c0abfed9b57",
+      "bytes": 99
+    },
+    {
+      "path": "pickasso/__main__.py",
+      "sha256": "ddd60a1df996b2b744c45953165711e5afe2711f5f0249f4e98875e1342411df",
+      "bytes": 33
+    },
+    {
+      "path": "pickasso/cache.py",
+      "sha256": "1156dd0b1412985519bc4740bb9197adc967527d1b13a819790fc0fb6714ab09",
+      "bytes": 13048
+    },
+    {
+      "path": "pickasso/components.py",
+      "sha256": "3d20231b247c029671f3ab41ac1862adbd35180421647728fcde999f49d612a2",
+      "bytes": 10588
+    },
+    {
+      "path": "pickasso/display.py",
+      "sha256": "0b480006f3afe80001ec4dc56ee1d6290c6e8f513dd7bc7cdd20e17a55a4f45a",
+      "bytes": 2046
+    },
+    {
+      "path": "pickasso/etsam_worker.py",
+      "sha256": "fe79daa195eda4be85b275136deb673bb4085faf531d97fc28944d573877cc05",
+      "bytes": 14627
+    },
+    {
+      "path": "pickasso/jobs.py",
+      "sha256": "e1c5451cf12cc54409a48e7a28c356e3eaad7617658b6d043e7f1013a7edde1d",
+      "bytes": 30305
+    },
+    {
+      "path": "pickasso/locking.py",
+      "sha256": "1162a7dd07c26456437aae4b2e3118ce64abdd9405b303fc102398f97df9ae95",
+      "bytes": 1514
+    },
+    {
+      "path": "pickasso/processing.py",
+      "sha256": "464efcb81be96005a358ddc2beb69f45ba37a7f19ea6802bed68551e4beb30a2",
+      "bytes": 41988
+    },
+    {
+      "path": "pickasso/selection.py",
+      "sha256": "771b07000560e3a248a514216c0bc158b74cecfb6ef4245711419f0310666a00",
+      "bytes": 34820
+    },
+    {
+      "path": "pickasso/server.py",
+      "sha256": "0e3e8948ba397892fb0788fd34cfb5dcfee3daa9a032bc577781a29cedb77dd4",
+      "bytes": 21254
+    },
+    {
+      "path": "pickasso/static/app.js",
+      "sha256": "00ac334719fab0a45fb4d5dca15cc8a532409a3d0bacd55d7750873b2eaf3bb2",
+      "bytes": 106635
+    },
+    {
+      "path": "pickasso/static/favicon.svg",
+      "sha256": "7af0f8c21e6ff9b3d14feae026327f0dad867da98597402b818190212e1829c8",
+      "bytes": 322
+    },
+    {
+      "path": "pickasso/static/fonts.css",
+      "sha256": "a26fd0dc10404a49163dbd3455fef0f17d81c7ddba19c4c0fa4b32b98b1163f1",
+      "bytes": 66
+    },
+    {
+      "path": "pickasso/static/index.html",
+      "sha256": "c364af74c5997da2858878448bf6c7bd6896c3bca9780268e83cb85681a31c7c",
+      "bytes": 11239
+    },
+    {
+      "path": "pickasso/static/materials.js",
+      "sha256": "bc5806f54bab91244f5d463d9f3be7674a42655eb951f668420a921e68aae73d",
+      "bytes": 20924
+    },
+    {
+      "path": "pickasso/static/memory.js",
+      "sha256": "0fb4acd906e7783c05d75ae4e708ff7ef893f074525acdfc9b671ee9e53c854c",
+      "bytes": 13691
+    },
+    {
+      "path": "pickasso/static/objects-table.js",
+      "sha256": "2fb7f699e5d7021253a70af372b22c1fcc15898b6e8acf61b61e78fe8bb172ae",
+      "bytes": 10597
+    },
+    {
+      "path": "pickasso/static/results.js",
+      "sha256": "613afffae283e3f9d84f9cc4c4597e3c8b8af7d060f98bd441cc0877c17afe8b",
+      "bytes": 5992
+    },
+    {
+      "path": "pickasso/static/scene-controls.js",
+      "sha256": "50f831756a2000b1b8339a3c5277c2aeae88ae9bec60debd28133119d5adcd47",
+      "bytes": 8321
+    },
+    {
+      "path": "pickasso/static/selection.js",
+      "sha256": "86ac9817b2879217e073682c3fd38caf2657318d587fed6cf31f9199ce1d1bc4",
+      "bytes": 20998
+    },
+    {
+      "path": "pickasso/static/source-cache.js",
+      "sha256": "ac2eedfe731ea030537c4befe25dadf31457645a52c238990f49f19439bc83dc",
+      "bytes": 21849
+    },
+    {
+      "path": "pickasso/static/style.css",
+      "sha256": "8accacf6f060eee613208cdad3db7547293ea69967ad6473be32da901ba1113f",
+      "bytes": 37409
+    },
+    {
+      "path": "pickasso/static/vendor/OrbitControls.js",
+      "sha256": "b97879c748170baadeb3fb84cea1ffdf4674e283dc06042f34e2acb95a76042c",
+      "bytes": 38703
+    },
+    {
+      "path": "pickasso/static/vendor/THREE-LICENSE.txt",
+      "sha256": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601",
+      "bytes": 1081
+    },
+    {
+      "path": "pickasso/static/vendor/three.core.js",
+      "sha256": "eb077d2417f61d3e6d9264c317cabc4ea35769ed6b0ab533067292a550784c20",
+      "bytes": 1403455
+    },
+    {
+      "path": "pickasso/static/vendor/three.module.js",
+      "sha256": "c8211c69345d2e9949dc7a8ac969380497aa0600a5a8ac6a459c8cd02dd9cb8a",
+      "bytes": 603113
+    },
+    {
+      "path": "pickasso/static/viewer3d.js",
+      "sha256": "11353eeebf60b0757561a05b551b283fab95be6368f620ebcaf240441b6b19e5",
+      "bytes": 41567
+    },
+    {
+      "path": "pickasso/static/workbench.css",
+      "sha256": "6dfec79add4defa718ad0935bdf36c1dbcccf29d342b967a7948494bdd9391da",
+      "bytes": 15057
+    },
+    {
+      "path": "pickasso/tasks.py",
+      "sha256": "0d04d9cec70312db2e94b26c3db4fb52f1346a1bb6c37824a5d901a667f9b2eb",
+      "bytes": 8687
+    },
+    {
+      "path": "pickasso/visualization.py",
+      "sha256": "a42ecd8799b0e7914c0eca6b2ace4535e7b52f22304ddcd2e415caf3fb17d0b4",
+      "bytes": 3527
+    },
+    {
+      "path": "pickasso/workspace.py",
+      "sha256": "4ea011c9b24fcb788185a182cd3495e1a6ae0e1d7a69d135ddeeba0ba2900406",
+      "bytes": 61065
+    }
+  ],
+  "installed_distribution_metadata": [
+    {
+      "name": "numpy",
+      "version": "2.5.3",
+      "license_expression": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "license_summary": "",
+      "license_files": [
+        "LICENSE.txt",
+        "numpy/_core/include/numpy/libdivide/LICENSE.txt",
+        "numpy/_core/src/common/pythoncapi-compat/COPYING",
+        "numpy/_core/src/highway/LICENSE",
+        "numpy/_core/src/multiarray/dragon4_LICENSE.txt",
+        "numpy/_core/src/npysort/x86-simd-sort/LICENSE.md",
+        "numpy/_core/src/umath/svml/LICENSE",
+        "numpy/fft/pocketfft/LICENSE.md",
+        "numpy/linalg/lapack_lite/LICENSE.txt",
+        "numpy/ma/LICENSE",
+        "numpy/random/LICENSE.md",
+        "numpy/random/src/distributions/LICENSE.md",
+        "numpy/random/src/mt19937/LICENSE.md",
+        "numpy/random/src/pcg64/LICENSE.md",
+        "numpy/random/src/philox/LICENSE.md",
+        "numpy/random/src/sfc64/LICENSE.md",
+        "numpy/random/src/splitmix64/LICENSE.md"
+      ]
+    },
+    {
+      "name": "scipy",
+      "version": "1.18.1",
+      "license_expression": null,
+      "license_summary": "Copyright (c) 2001-2002 Enthought, Inc. 2003, SciPy Developers.",
+      "license_files": []
+    },
+    {
+      "name": "scikit-image",
+      "version": "0.26.0",
+      "license_expression": null,
+      "license_summary": "Files: *",
+      "license_files": []
+    },
+    {
+      "name": "pillow",
+      "version": "12.3.0",
+      "license_expression": "MIT-CMU",
+      "license_summary": "",
+      "license_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "mrcfile",
+      "version": "1.5.4",
+      "license_expression": null,
+      "license_summary": "BSD",
+      "license_files": [
+        "LICENSE.txt"
+      ]
+    },
+    {
+      "name": "tifffile",
+      "version": "2026.9.20",
+      "license_expression": null,
+      "license_summary": "BSD-3-Clause",
+      "license_files": [
+        "LICENSE"
+      ]
+    }
+  ],
+  "etsam": {
+    "repository": "https://github.com/jianlin-cheng/ETSAM",
+    "commit": "58e8df83c70f4ead81045891a1b34eed2a87a9b4",
+    "root_license": "MIT",
+    "weight_doi": "10.5281/zenodo.17571925",
+    "weight_rights_datacite": "CC-BY-4.0",
+    "weight_rights_metadata_source": "https://api.datacite.org/dois/10.5281/zenodo.17571925",
+    "weight_files_downloaded_during_review": false,
+    "md5_from_adapter_and_zenodo": {
+      "etsam_stage1_v1.pt": "db2dc46d775a17619e0a657aabaf0636",
+      "etsam_stage2_v1.pt": "170488377f1424be1c431bc7983c21b4"
+    },
+    "inherited_code_notice_observation": "Meta copyright headers observed in sam2/build_sam.py and sam2/sam2_video_predictor.py; upstream SAM2 uses Apache-2.0. Focused LICENSE/NOTICE filename search located only the ETSAM root MIT LICENSE. Requires clarification before bundling."
+  },
+  "unresolved": [
+    "Actual institutional Amira agreement and version",
+    "Development/LLM input provenance",
+    "Employer/university rights in Pickasso",
+    "Full shipped-binary dependency and asset notices",
+    "Official patent status, CH validation, comprehensive claim/family/territory analysis"
+  ]
+}

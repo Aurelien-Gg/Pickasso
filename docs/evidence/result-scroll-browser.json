@@ -1,0 +1,29 @@
+{
+  "shape": [
+    32,
+    1024,
+    1024
+  ],
+  "input_count": 90,
+  "input_interval_ms": 16,
+  "duration_ms": 4720,
+  "changed_source_paints": 88,
+  "source_redraws": 194,
+  "redraws_without_result": 0,
+  "image_data_requests": 0,
+  "final_slice": 30,
+  "requested_slice": 30,
+  "preview_cache": {
+    "frames": 32,
+    "total_frames": 32,
+    "bytes": 393216,
+    "global_bytes": 393216,
+    "budget_bytes": 134217728,
+    "progress": 1,
+    "status": "ready",
+    "full_requested": true,
+    "eta_seconds": 0,
+    "message": "Result preview slices are ready in this browser."
+  },
+  "browser_errors": []
+}
