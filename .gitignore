@@ -9,3 +9,7 @@ test-results/
 build/
 dist/
 *.egg-info/
+
+.venv-pickasso-mcp/
+.codex/config.toml
+.venv-pickasso-mcp-linux/

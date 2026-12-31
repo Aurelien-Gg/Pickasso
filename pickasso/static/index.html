@@ -9,6 +9,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/workbench.css">
+  <link rel="stylesheet" href="/assistant.css">
   <script type="importmap">{"imports":{"three":"/vendor/three.module.js"}}</script>
   <script type="module" src="/app.js"></script>
 </head>
@@ -26,10 +27,32 @@
       <button data-workspace="pick"><span data-icon="target"></span>Picking</button>
       <button data-workspace="review"><span data-icon="chart"></span>Analysis</button>
     </nav>
-    <div class="header-actions"><button class="button subtle icon-only" id="help-btn" title="Help & keyboard shortcuts (?)" aria-label="Help"><span data-icon="help"></span></button><button class="button subtle" id="import-btn"><span data-icon="upload"></span>Import</button><button class="button primary" id="export-btn"><span data-icon="download"></span>Export<span class="chevron">⌄</span></button></div>
+    <div class="header-actions"><button class="button subtle" id="assistant-toggle" aria-expanded="false" title="Connect Codex to this tab">Codex</button><button class="button subtle icon-only" id="help-btn" title="Help & keyboard shortcuts (?)" aria-label="Help"><span data-icon="help"></span></button><button class="button subtle" id="import-btn"><span data-icon="upload"></span>Import</button><button class="button primary" id="export-btn"><span data-icon="download"></span>Export<span class="chevron">⌄</span></button></div>
   </header>
   <main class="workbench">
     <aside class="left-sidebar">
+      <section id="assistant-panel" class="hidden" aria-label="Codex assistant">
+        <div class="assist-line"><strong>Codex</strong><span id="assist-state" role="status">Offline</span></div>
+        <p id="assist-note">Share requested images and measurements from this volume with Codex. Start voice in Codex with F8 in the terminal or Start voice chat in the app.</p>
+        <div class="assist-line"><button id="assist-connect">Connect</button><button id="assist-accept" hidden>Accept</button><button id="assist-pause" hidden>Pause</button><button id="assist-practice">Practice volume</button></div>
+        <div id="assist-controls" hidden>
+          <div id="assist-visual">
+            <label><input type="checkbox" id="assist-point" checked> Follow my pointer on XY</label>
+            <div id="assist-focus">Hold still on a feature to point.</div>
+            <label><input type="checkbox" id="assist-follow"> Follow changes during review</label>
+            <div class="assist-line"><button id="assist-screen">Share screen…</button><span id="assist-source">Slice only</span></div>
+            <div id="assist-visual-status" role="status"></div>
+          </div>
+          <label><input type="checkbox" id="assist-edits"> Allow undoable label edits</label>
+          <div class="assist-line"><button id="assist-pin">Pin point</button><button id="assist-unpin">Clear pin</button><button id="assist-outline">Outline</button></div>
+          <div id="assist-draft"></div><div class="assist-line" id="assist-versions"></div>
+          <div class="assist-line" id="assist-actions" hidden>
+            <button data-refine="include">Paint +</button><button data-refine="exclude">Paint −</button><button data-refine="back">Back</button>
+            <button data-refine="correct">Correct slice</button><button id="assist-diff">Changes</button>
+          </div>
+          <div id="assist-job"></div><div id="assist-warnings" class="assist-line"></div><div id="assist-summary"></div>
+        </div>
+      </section>
       <div class="sidebar-heading"><span>DATASETS</span><button class="icon-button" id="add-project" aria-label="Import a dataset" title="Import a dataset"><span data-icon="plus"></span></button></div>
       <div class="project-search"><span data-icon="search"></span><input id="project-search" placeholder="Find a dataset…" aria-label="Find a dataset"><kbd>/</kbd></div>
       <div class="dataset-list" id="dataset-list"></div>

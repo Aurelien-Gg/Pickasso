@@ -24,3 +24,6 @@ pickasso = ["static/*", "static/vendor/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[project.optional-dependencies]
+assistant = ["mcp>=1.26,<2"]

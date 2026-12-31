@@ -2,6 +2,10 @@
 
 Pickasso combines linked image views, material assignment, point coordinates, and 3D inspection in one local workspace. Start it with the platform launcher and leave the terminal running while the browser is open. The default address is `http://127.0.0.1:8787`.
 
+## Optional Codex control
+
+Open **Codex** in the header to create a synthetic practice volume or pair an open project. The [voice and text guide](codex.md) covers setup, image sharing, corrections, propagation and undo.
+
 ## Open a dataset
 
 Use **Import** to select a file or enter a path accessible to the Python server. MRC/REC/MAP, grayscale TIFF, NumPy NPY, and portable `.pickasso` projects are supported. MRCS is accepted by local-path import. Two-dimensional images are treated as volumes with a single Z slice.

@@ -1,0 +1,125 @@
+{
+  "scope": "Synthetic 21 x 112 x 168. No microphone or experimental data. Navigation times include local tool and browser only.",
+  "local_dispatch": {
+    "Windows": {
+      "successful_navigation_calls_seconds": [
+        0.301,
+        0.28,
+        0.294,
+        0.351,
+        0.33,
+        0.333
+      ],
+      "median_seconds": 0.3155
+    },
+    "WSL": {
+      "successful_navigation_calls_seconds": [
+        0.029,
+        0.024,
+        0.038,
+        0.146,
+        0.087,
+        0.067
+      ],
+      "median_seconds": 0.0525
+    }
+  },
+  "windows_synthetic_masks": {
+    "repeat": {
+      "boundary_precision_1nm": 0.4909,
+      "boundary_recall_1nm": 0.6411,
+      "dice": 0.4299,
+      "missing_slices": [],
+      "empty_false_positives": 2172,
+      "neighbour_voxels": 0
+    },
+    "track": {
+      "boundary_precision_1nm": 1.0,
+      "boundary_recall_1nm": 0.6969,
+      "dice": 0.8202,
+      "missing_slices": [
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "empty_false_positives": 0,
+      "neighbour_voxels": 0,
+      "seconds": 0.04,
+      "peak_vram_bytes": null,
+      "flagged": [
+        3,
+        15
+      ]
+    },
+    "corrected": {
+      "boundary_precision_1nm": 1.0,
+      "boundary_recall_1nm": 0.9321,
+      "dice": 0.9646,
+      "missing_slices": [
+        15
+      ],
+      "empty_false_positives": 0,
+      "neighbour_voxels": 0
+    },
+    "etsam": {
+      "boundary_precision_1nm": 0.9451,
+      "boundary_recall_1nm": 0.971,
+      "dice": 0.7655,
+      "missing_slices": [],
+      "empty_false_positives": 306,
+      "neighbour_voxels": 6,
+      "seconds": 21.94,
+      "peak_vram_bytes": 1442817024,
+      "flagged": [
+        20,
+        2,
+        21,
+        17,
+        3
+      ]
+    }
+  },
+  "wsl_synthetic_masks": {
+    "repeat": {
+      "dice": 0.4299,
+      "missing_slices": [],
+      "empty_false_positives": 2172,
+      "neighbour_voxels": 0
+    },
+    "track": {
+      "dice": 0.8202,
+      "missing_slices": [
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "empty_false_positives": 0,
+      "neighbour_voxels": 0,
+      "seconds": 0.04,
+      "peak_vram_bytes": null,
+      "flagged": [
+        3,
+        15
+      ]
+    },
+    "etsam": {
+      "dice": 0.7691,
+      "missing_slices": [],
+      "empty_false_positives": 238,
+      "neighbour_voxels": 8,
+      "seconds": 15.76,
+      "peak_vram_bytes": 1442817024,
+      "flagged": [
+        20,
+        2,
+        21,
+        3,
+        17
+      ]
+    }
+  }
+}

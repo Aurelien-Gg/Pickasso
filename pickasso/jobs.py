@@ -14,6 +14,7 @@ import math
 import os
 from pathlib import Path
 import re
+import shutil
 import signal
 import subprocess
 import sys
@@ -255,6 +256,8 @@ class Jobs:
         result["log_tail"] = self._tail(self._directory(record["id"]) / "worker.log")
         result["result_pending"] = record.get("status") == "completed" and not record.get("applied", False)
         result["scores_available"] = record.get("status") == "completed" and (self._directory(record["id"]) / "scores.npy").is_file()
+        if record.get("_assistant"):
+            result.update(assistant=True, result_pending=False, scores_available=False)
         return result
 
     def list(self):
@@ -262,13 +265,27 @@ class Jobs:
             records = sorted(self._records.values(), key=lambda item: item.get("created", ""), reverse=True)
             return [self._public(record) for record in records]
 
-    def submit(self, project_id, settings):
+    def submit(self, project_id, settings, *, assistant=None):
         # Maintain workspace→jobs lock ordering, also used by explicit apply.
         with self.workspace.lock:
             project = self.workspace.project(project_id)
             settings = validate_settings(settings, project["shape"])
             source = Path(self.workspace.volume(project_id).filename).resolve()
             seed = None
+            if assistant is not None:
+                if (settings["seed_label"] is not None or settings["direction"] != "center-out"
+                        or settings["start"] == "middle" or assistant["engine"] not in ("track", "etsam")):
+                    raise ValueError("Assistant jobs require an explicit centre and an immutable draft")
+                if assistant["revision"] != project["revision"]:
+                    raise ValueError("Project changed before submission")
+                seed = np.asarray(assistant["mask"], dtype=np.uint8)
+                if tuple(seed.shape) != tuple(project["shape"][1:]) or np.any(seed > 1):
+                    raise ValueError("Seed geometry or values are invalid")
+                if not seed.any() and not assistant.get("parent"):
+                    raise ValueError("Choose a nonempty mask to propagate")
+                settings.update(crop_borders=False, repair_start=False)
+                if shutil.disk_usage(self.root).free < math.prod(project["shape"])*8 + 32*1024**2:
+                    raise ValueError("Insufficient space for scores, output and scratch")
             if settings["seed_label"] is not None:
                 if settings["seed_label"] not in {label["id"] for label in project["labels"]}:
                     raise ValueError("The selected seed class does not exist")
@@ -277,7 +294,7 @@ class Jobs:
                 if not seed.any():
                     raise ValueError("The seed class is empty on the start slice. Draw or import a label there first.")
         capabilities = self.capabilities()
-        if not capabilities["etsam"]:
+        if not capabilities["etsam"] and (not assistant or assistant["engine"] == "etsam"):
             raise ValueError(capabilities["message"])
         with self._condition:
             if self._closed:
@@ -299,6 +316,25 @@ class Jobs:
                       "worker_python": str(self.worker_python), "repo": str(self.repo)}
             if seed is not None:
                 record["_seed"] = str(folder / "seed.npy")
+            if assistant:
+                info = {k:v for k,v in assistant.items() if k!="mask"}
+                info["anchors"] = [settings["start"]]
+                info["coverage"] = [settings["first"],settings["last"]]
+                if info.get("parent"):
+                    parent = self._record(info["parent"])
+                    if parent["status"]!="completed" or parent["project_id"]!=project_id or not parent.get("_assistant"):
+                        raise ValueError("Invalid correction parent")
+                    old = parent["_assistant"]
+                    info["coverage"] = old["coverage"]
+                    if not info["coverage"][0] <= settings["first"] <= settings["last"] <= info["coverage"][1]:
+                        raise ValueError("Correction outside parent coverage")
+                    for index in old["anchors"]:
+                        if index == settings["start"]:
+                            continue
+                        info["anchors"].append(index)
+                        shutil.copyfile(self._directory(info["parent"]) / f"anchor-{index}.npy", folder / f"anchor-{index}.npy")
+                shutil.copyfile(folder / "seed.npy", folder / f"anchor-{settings['start']}.npy")
+                record.update(_assistant=info,kind=info["engine"])
             self._save(record)
             self._records[identity] = record
             self._queue.append(identity)
@@ -331,7 +367,10 @@ class Jobs:
             if record["status"] not in {"failed", "cancelled", "interrupted"}:
                 raise ValueError("Only failed, cancelled, or interrupted jobs can be retried")
             project_id, settings = record["project_id"], copy.deepcopy(record["settings"])
-        retried = self.submit(project_id, settings)
+            info = copy.deepcopy(record.get("_assistant"))
+            if info:
+                info["mask"] = np.load(self._directory(identity)/"seed.npy", allow_pickle=False)
+        retried = self.submit(project_id, settings, assistant=info)
         with self._condition:
             new = self._records[retried["id"]]
             new["retry_of"] = identity
@@ -386,6 +425,8 @@ class Jobs:
                        "repo": str(self.repo), "parent_pid": os.getpid()}
             if record.get("_seed"):
                 request["seed"] = record["_seed"]
+            if record.get("_assistant"):
+                request["assistant"] = record["_assistant"]
             _atomic_json(folder / "request.json", request)
             record.update(status="running", started=_now(), updated=_now(), message="Starting worker")
             self._save(record)
@@ -397,7 +438,12 @@ class Jobs:
                 with self._condition:
                     if self._closed or record["cancel_requested"]:
                         return
-                    process = subprocess.Popen(self._command(folder / "request.json"), cwd=str(APPLICATION_ROOT),
+                    if record.get("_assistant"):
+                        interpreter = sys.executable if record["kind"]=="track" else str(self.worker_python)
+                        command = [interpreter, "-u", str(APPLICATION_ROOT/"pickasso"/"assistant_worker.py"), str(folder/"request.json")]
+                    else:
+                        command = self._command(folder / "request.json")
+                    process = subprocess.Popen(command, cwd=str(APPLICATION_ROOT),
                                                stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
                                                env={**os.environ, "PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1"},
                                                **options)
@@ -609,6 +655,8 @@ class Jobs:
     def apply(self, identity, label_id, threshold=None, replace=False):
         with self.workspace.lock, self._condition:
             record = self._record(identity)
+            if record.get("_assistant"):
+                raise ValueError("Review and apply assistant jobs through the connected tab")
             if record["status"] != "completed":
                 raise ValueError("Only a successfully completed result can be applied")
             if not isinstance(replace, bool):

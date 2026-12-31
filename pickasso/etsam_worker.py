@@ -205,7 +205,7 @@ def run(request):
             video = np.stack([normalized_frame(source, z, bounds, s["p_low"], s["p_high"]) for z in indices])
             report(f"{name}: slices {min(core) + 1}–{max(core) + 1} · stage 1", .04 + .90 * done / max(total, 1))
             stage1 = predict(video, 1, carry1 if carry1 is not None else grid,
-                decode_prompt=carry1 is None or (initial is not None and offset == 0))
+                decode_prompt=carry1 is None or (initial is not None and offset == 0 and not request.get("assistant")))
             guidance = np.clip(stage1, -5, 5)
             lo, hi = float(guidance.min()), float(guidance.max())
             if hi > lo: guidance = (guidance - lo) / (hi - lo)
@@ -253,6 +253,8 @@ def run(request):
                 repair_note = "skipped: neighboring prediction was empty"
         else:
             repair_note = "skipped: only one selected slice"
+    if user_seed is not None and request.get("assistant"):
+        scores[start] = np.where(user_seed, 1e5, -1e5)
     scores.flush()
     output = np.lib.format.open_memmap(request["output"], mode="w+", dtype=np.uint8, shape=source.shape)
     report("Writing the completed label volume…", .98)
@@ -267,7 +269,7 @@ def run(request):
         "settings": s, "effective_block": block_size, "crop_yxyx": bounds,
         "start_slice": start, "start_repair": repair_note,
         "seed": {"class_id": s.get("seed_label"), "path": request["seed"]} if user_seed is not None else "automatic grid; no user seed",
-        "torch": torch.__version__, "cuda": torch.version.cuda, "device": torch.cuda.get_device_name(),
+        "peak_vram_bytes": torch.cuda.max_memory_allocated(), "torch": torch.__version__, "cuda": torch.version.cuda, "device": torch.cuda.get_device_name(),
         "elapsed_seconds": time.monotonic() - started, "selected_voxels": selected_count,
         "memory_policy": "conservative block estimate and 1-second process memory monitoring; not an OS hard cap",
         "geometry": "output in full source ZYX grid; cropped border voxels remain zero",

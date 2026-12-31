@@ -155,3 +155,45 @@ Native Windows HTTP checks additionally decoded six preview frames from the
 existing 693 × 1117 × 1117 project across XY/XZ/YZ, including an unprocessed Z
 slice. Every binary voxel matched the saved-score threshold calculation exactly;
 full project metadata and its revision were unchanged.
+
+## Codex integration · 17 December 2026
+
+[Practice guide](codex.md) · [Synthetic test results and navigation timings](evidence/assistant-synthetic.json) · [Linked-view screenshot](screenshots/assistant-quad.png)
+
+### What ran
+
+- A local Codex app-server session in the trusted Pickasso folder discovered all eleven tools. Its WSL host launched the Windows stdio adapter. Explicit RPC calls paired a Windows Edge tab, moved it to displayed slice 10 and returned a text block plus an image. This exercised the actual Codex host without a model turn.
+- An MCP SDK client ran the browser workflow in both native Windows Edge and WSL Chromium. It checked a stale move, XY inspection, a wider proposal, draft rollback, full propagation, the 3D mesh and linked panes, an orthogonal three-plane request, bounded correction, review, preview-only rejection, add, duplicate rejection, receipt lookup, undo, pause and disconnect. Six successful navigation calls had a median local round trip of 0.316 s on Windows and 0.053 s in WSL. These small headless runs are not end-to-end voice benchmarks.
+- Eight assistant tests covered isolation, edit guards, protected materials, insufficient space, frozen snapshots, correction boundaries, export readback, cancellation, timeouts, duplicate requests and pairing. Focused core regressions passed 149 tests with 8 opt-in skips. The browser regression run passed 16 tests and the separate opt-in GPU browser test also passed. A further WSL run checked the position of a native mouse pin, a manual exclusion stroke and draft rollback. The separate GPU pilot below ran in both systems.
+- A later Windows Edge test checked the twelfth tool, `observe_view`. It read the correct XY pointer, waited through a rapid two-slice change, returned the final plane and timed out on an unchanged view. A synthetic video track exercised the screen path, including a changed frame, track ending, pause and disconnect. No real desktop capture was requested. The WSL Chromium test also completed the full review and undo workflow.
+- On this laptop the new launcher paired a Codex terminal to an existing tomogram. A typed request returned the correct displayed slice, pin and follow setting. A separate 25-second Codex Voice test reached listening and speaking. The full spoken command, real screen picker, sustained commentary and headset audio remain unverified. No real tomogram labels were changed. The propagation metrics below use synthetic data only.
+
+### Synthetic propagation pilot
+
+The asymmetric phantom contains two rings and an unrelated locked marker. The intended left wall weakens on displayed slice 15 and ends before the stack boundaries. The first mask comes from a fixed box and local dark-component extraction on slice 8. It matches the reference there. Numbers below use Windows inference and exclude supplied anchor planes. Dice pools voxels across evaluated planes. Boundary precision and recall use a one-nanometre in-plane tolerance.
+
+| Method | Dice | Boundary precision | Boundary recall | Observed failure |
+| --- | ---: | ---: | ---: | --- |
+| Repeat slice 8 | 0.430 | 0.491 | 0.641 | 2,172 foreground voxels in empty planes |
+| Local tracker | 0.820 | 1.000 | 0.697 | Lost the ring at 15 and missed 15–19 |
+| ETSAM | 0.766 | 0.945 | 0.971 | 306 foreground voxels in empty planes and 6 on the neighbouring ring |
+| Local tracker with slice 16 correction | 0.965 | 1.000 | 0.932 | Missed slice 15 |
+
+The correction used one additional mask on slice 16 and reran 15–21. Slices 1–14 were identical. The corrected row excludes both anchors, so it measures a different intervention and evaluation set. Every anchor passed exact pixel checks. The local worker took about 0.04 s and the Windows ETSAM worker about 22 s on this small stack. The WSL GPU run took about 16 s with Dice 0.769. Both runs reported about 1.34 GiB peak allocated CUDA tensor memory. Elapsed worker times exclude queuing and some startup. Full-size tomograms can require much more memory, disk and time. No claim about tissue, organelle or particle segmentation follows from this phantom.
+
+### Reproduce in isolated workspaces
+
+Run from the project folder with the application and development requirements installed. For integration tests include the optional MCP extra and install a Playwright browser. On Windows, the Windows browser script uses the separate adapter environment with Playwright installed and the normal application environment for the server.
+
+```bash
+python -m pytest -q tests/test_assistant.py
+python -m scripts.verify_assistant
+python -m scripts.verify_propagation --gpu
+```
+
+```powershell
+.venv-pickasso-mcp\Scripts\python.exe -m scripts.verify_assistant --windows
+.venv-windows\Scripts\python.exe -m scripts.verify_propagation --gpu
+```
+
+Omit `--gpu` to exercise CPU tracking and correction alone. The GPU pilot requires an already configured local worker. No model downloads occur.

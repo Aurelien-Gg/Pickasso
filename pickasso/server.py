@@ -41,6 +41,8 @@ def make_handler(workspace, jobs=None, token=None):
     workspace.selections = selections
     tasks = getattr(workspace, "tasks", None) or Tasks(workspace)
     workspace.tasks = tasks
+    from .assistant_bridge import Bridge
+    bridge = Bridge(workspace, jobs)
 
     class Handler(BaseHTTPRequestHandler):
         server_version = "Pickasso/" + __version__
@@ -179,7 +181,8 @@ def make_handler(workspace, jobs=None, token=None):
                 self.send({"error": str(exc) or "Unexpected operation failure"}, 500)
 
         def do_POST(self):
-            if not self.allowed(True):
+            adapter = self.path == "/api/assistant/command" and not self.headers.get("Origin")
+            if not self.allowed(not adapter):
                 return self.send({"error": "Invalid local request token"}, 403)
             route = urlparse(self.path)
             parts = route.path.strip("/").split("/")
@@ -217,6 +220,13 @@ def make_handler(workspace, jobs=None, token=None):
                     raise ValueError("Invalid request size")
                 data = json.loads(self.rfile.read(length))
                 if not isinstance(data, dict): raise ValueError("Expected an object")
+                if adapter:
+                    return self.send(bridge.command(self.headers.get("X-Pickasso-Adapter"), data))
+                if parts[:2] == ["api", "assistant"] and len(parts) == 3:
+                    if parts[2] == "practice":
+                        from .assistant_masks import practice
+                        return self.send(practice(workspace))
+                    return self.send(bridge.browser(parts[2], data))
                 if route.path == "/api/import":
                     return self.send(workspace.import_volume(data["path"], data.get("name"), data.get("voxel_size")))
                 if route.path == "/api/demo": return self.send(workspace.demo())

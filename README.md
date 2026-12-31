@@ -2,9 +2,13 @@
 
 Pickasso is a local workbench for grayscale scientific images and volumes. Inspect linked slices and 3D views, build a voxel selection, assign it to materials, review coordinates and connected objects, and preserve named label snapshots. A Python process serves the application to your browser at `http://127.0.0.1:8787`.
 
-Images and annotations stay on your machine. The browser assets are bundled locally; ordinary viewing, editing, picking, and export do not require a cloud service or CUDA. ETSAM inference is an optional, separately configured GPU workflow.
+By default, images and annotations stay on your machine. The browser assets are bundled locally; ordinary viewing, editing, picking, and export do not require a cloud service or CUDA. ETSAM inference is an optional, separately configured GPU workflow.
 
 ![Pickasso segmentation workspace with a synthetic phantom](docs/screenshots/segment.png)
+
+## Optional Codex voice and text control
+
+[Connect Codex to Pickasso](docs/codex.md) to inspect slices, refine a draft mask, propagate it through Z and review uncertain regions. The optional adapter can send requested images and summaries from one paired project to Codex. It starts in preview-only mode. Try the synthetic **Practice volume** from the Codex panel.
 
 ## Start on Windows
 

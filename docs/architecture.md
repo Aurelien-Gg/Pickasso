@@ -109,7 +109,7 @@ The slice scheduler uses `requestAnimationFrame`. Each view's source, label, sel
 
 ## HTTP contract
 
-All paths below begin with `/api`. API indices are zero-based. GET reads need no mutation token; POST requires `X-Pickasso-Token` from the initial HTML. Both enforce localhost Host/Origin. Errors use `{error:message}`. Unknown extra segments never alias a known operation.
+All paths below begin with `/api`. API indices are zero-based. GET reads need no mutation token; Browser POST requests require `X-Pickasso-Token` from the initial HTML. The optional adapter has a separate command route described below. Both enforce localhost Host/Origin. Errors use `{error:message}`. Unknown extra segments never alias a known operation.
 
 | Method/path | Payload or result |
 | --- | --- |
@@ -149,3 +149,15 @@ An active CPU task rejects project edits, mask imports including uploads, and re
 - `results.js`: saved-score review and explicit application.
 
 Compact numeric formatting preserves exact backing values until edited. Activity shows running elapsed time and completed duration; History lists committed edits. All runtime assets, including Three.js and fonts, are local.
+
+## Optional Codex adapter
+
+`assistant_mcp.py` runs in its own interpreter over stdio. Its eleven typed tools call only `POST /api/assistant/command` on 127.0.0.1. This route rejects browser origins and uses a random per-process adapter key. It only requests pairing until the user accepts the matching code in a tab which opted in. Normal browser requests under `/api/assistant/` require the existing mutation token. The server retains one active tab ID, a hash of the paired key, one in-flight request and an in-memory draft collection. The tab polls only during a session. Pausing, expiry, cancellation and disconnect revoke pending calls. No workspace is opened by the MCP process.
+
+`assistant_bridge.py` mediates command delivery. The tab supplies live state when executing a call, applies view changes with existing viewer functions and acknowledges the matching source and overlay. The RPC response includes rendered state, with a separate 3D readiness field. The adapter keeps its key out of tool payloads. Browser approval authorizes this bridge only. Like the existing local server, it assumes other programs running as the same local user are trusted.
+
+`assistant.py`, `assistant_masks.py` and `assistant_draft.py` manage per-session versions, labels, constraint strokes, image coordinates and reviews. Drafts are independent of the yellow selection and working mask. The lower-left origin of XY is converted for top-down image tiles. Full-resolution masks are retained in native array order. Active drafts and the reference for a comparison are protected during history trimming. The client uses the viewer's own transform for pins, overlays and strokes.
+
+`jobs.py` submits frozen XY masks to the same sequential queue as legacy ETSAM. Assistant jobs run `assistant_worker.py` in the application environment for CPU tracking or the ETSAM environment for GPU inference. Cropping and automatic starting-slice repair are off. Frozen planes use finite foreground/background score values of ±100,000 outside the supported threshold range of ±100. The untouched score sentinel is −1,000,000. For partial reruns the previous binary mask outside the rerun interval is fixed at its selected threshold. This preserves those planes under later threshold changes. Opposing local tracks flag disagreement at bounded corrections. The new run does not merge in the opposite prediction. Warnings and voxel counts describe the initial threshold of zero.
+
+Application is deliberately separate from generic job application. The panel must display the reviewed version. A five-minute reference binds the candidate, threshold, scope, destination and checksum. Under the workspace lock the server rechecks revision, current materials, collisions and disk capacity. It stages an add-only working copy and commits definitions and assignments together. A per-project receipt under `assistant-receipts/` is written before publication and updated after readback. A pending receipt is never retried automatically. Only the exact latest history item may be reversed through the tool. Project exports and ordinary file operations remain in the workbench.
